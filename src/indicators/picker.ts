@@ -23,6 +23,7 @@ put('Momentum', ['rsi', 'stochastic', 'stochastic-rsi', 'macd', 'ppo', 'awesome-
 put('Volatilidad', ['average-true-range', 'historical-volatility', 'volatility-close-to-close', 'volatility-ohlc', 'volatility-zero-trend', 'chaikin-volatility', 'mass-index', 'standard-deviation', 'standard-error', 'ulcer-index', 'relative-volatility-index', 'volatility-index', 'bandwidth', 'percent-b']);
 put('Bandas y canales', ['bollinger-bands', 'keltner-channels', 'donchian-channels', 'moving-average-channel', 'standard-error-bands', 'ma-envelope']);
 put('Volumen', ['volume', 'vpvr', 'vwap', 'on-balance-volume', 'net-volume', 'accumulation-distribution', 'chaikin-money-flow', 'chaikin-oscillator', 'ease-of-movement', 'force-index', 'klinger-oscillator', 'money-flow-index', 'negative-volume-index', 'positive-volume-index', 'price-volume-trend', 'volume-oscillator', 'pvo', 'volume-flow-indicator', 'intraday-intensity']);
+put('Derivados', ['algoryn.liquidations', 'algoryn.open-interest', 'algoryn.funding']);
 
 const ACRONYMS: Record<string, string> = {
     sma: 'SMA MA simple', ema: 'EMA exponencial', rma: 'RMA SMMA Wilder', 'moving-average': 'MA media móvil WMA HMA VWMA DEMA TEMA ALMA KAMA LSMA',
@@ -33,6 +34,9 @@ const ACRONYMS: Record<string, string> = {
     'keltner-channels': 'KC Keltner', 'donchian-channels': 'DC Donchian', 'bollinger-bands': 'BB Bollinger', bandwidth: 'BBW ancho Bollinger',
     'historical-volatility': 'HV', 'standard-deviation': 'StdDev desviación', vpvr: 'VRVP Volume Profile perfil de volumen', 'pivot-points': 'Pivots pivotes',
     momentum: 'MOM', rsi: 'RSI', macd: 'MACD', supertrend: 'SuperTrend', aroon: 'Aroon', 'percent-b': '%B', volume: 'Volumen Vol',
+    'algoryn.liquidations': 'liquidaciones heatmap mapa de calor force order',
+    'algoryn.open-interest': 'OI open interest interés abierto',
+    'algoryn.funding': 'funding financiación tasa funding rate',
 };
 
 /** Presets of the native `moving-average` (its `maType` input) and other aliases. */
@@ -48,7 +52,7 @@ const ALIASES: Array<{ key: string; type: string; title: string; category: strin
     { key: 'a:DMI', type: 'average-directional-index', title: 'DMI · Índice de movimiento direccional (+DI/−DI/ADX)', category: 'Tendencia', words: 'DMI directional movement +DI -DI ADX' },
 ];
 
-const CATEGORIES = ['Favoritos', 'Todos', 'Medias móviles', 'Tendencia', 'Momentum', 'Volatilidad', 'Bandas y canales', 'Volumen', 'Otros', 'Mis indicadores', 'Ejemplos', 'En el gráfico'];
+const CATEGORIES = ['Favoritos', 'Todos', 'Medias móviles', 'Tendencia', 'Momentum', 'Volatilidad', 'Bandas y canales', 'Volumen', 'Derivados', 'Otros', 'Mis indicadores', 'Ejemplos', 'En el gráfico'];
 
 const favorites = (): Set<string> => new Set(load<string[]>('indicatorFavorites', ['n:rsi', 'n:macd', 'n:ema', 'n:bollinger-bands', 'n:volume', 'n:vwap']));
 
